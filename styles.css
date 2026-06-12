@@ -1,0 +1,281 @@
+/* 
+  styles.css
+  This file styles our webpage. It uses a clean, highly professional 
+  dark blue theme (Slate-900 background, Slate-800 cards, and bright blue accents)
+  to look polished, easy on the eyes, and modern.
+*/
+
+/* Reset some default browser settings so everything looks consistent */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Set up the overall page background, default font, and text color */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: #0f172a; /* Deep midnight/slate blue background */
+  color: #cbd5e1;            /* Light slate grey text, soft on the eyes */
+  line-height: 1.6;
+  padding: 20px;
+}
+
+/* Main wrapper to center our app and keep it from getting too wide on large screens */
+.app-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 10px;
+}
+
+/* Header section styling */
+header {
+  margin-bottom: 30px;
+  text-align: center;
+  border-bottom: 1px solid #334155; /* Dark slate divider line */
+  padding-bottom: 20px;
+}
+
+header h1 {
+  font-size: 2.2rem;
+  color: #3b82f6; /* Bright professional blue accent */
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+header p {
+  color: #94a3b8; /* Muted slate description text */
+  font-size: 1rem;
+}
+
+/* Main Grid Layout: Splits the dashboard into a left side (inputs) and right side (results) */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+/* On medium/large screens (tablets and desktops), display left and right side-by-side */
+@media (min-width: 768px) {
+  .dashboard-grid {
+    grid-template-columns: 1.1fr 1.9fr;
+  }
+}
+
+/* Dashboard cards containing input form and results */
+.card {
+  background-color: #1e293b; /* Slightly lighter slate-blue card background */
+  border: 1px solid #334155; /* Soft slate borders */
+  border-radius: 12px;       /* Rounded corners */
+  padding: 24px;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3); /* Stronger shadow to stand out in dark mode */
+  margin-bottom: 24px;
+}
+
+.card h2 {
+  font-size: 1.3rem;
+  color: #f8fafc; /* Crisp white for card titles */
+  margin-bottom: 18px;
+  border-bottom: 1px solid #334155;
+  padding-bottom: 10px;
+}
+
+/* Styling for Form Input Groups */
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #94a3b8; /* Light slate text for labels */
+  margin-bottom: 6px;
+}
+
+/* Clean, standard dark input fields */
+.form-group input, .form-group select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #475569; /* Slate border */
+  border-radius: 6px;
+  font-size: 0.95rem;
+  color: #f8fafc; /* Crisp white text when typing */
+  background-color: #0f172a; /* Dark background inside input fields */
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+/* When the user clicks into an input field, highlight it with bright blue */
+.form-group input:focus, .form-group select:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25);
+}
+
+/* Row wrapper to place two smaller input fields side-by-side */
+.form-row {
+  display: flex;
+  gap: 12px;
+}
+.form-row .form-group {
+  flex: 1;
+}
+
+/* Predict Button Styling */
+.btn-predict {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  background-color: #3b82f6; /* Bright blue background */
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+  margin-top: 20px;
+}
+
+.btn-predict:hover {
+  background-color: #2563eb; /* Darker blue on hover */
+}
+
+.btn-predict:active {
+  transform: scale(0.98); /* Click shrink animation */
+}
+
+/* Preset Scenarios Buttons Layout */
+.presets-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.btn-preset {
+  padding: 10px;
+  background-color: #0f172a; /* Dark background matching the page */
+  border: 1px solid #334155; /* Soft slate border */
+  border-radius: 6px;
+  font-size: 0.85rem;
+  color: #cbd5e1; /* White-ish text */
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-preset:hover {
+  background-color: #1e293b;
+  border-color: #475569;
+}
+
+/* Results Showcase Section */
+.prediction-box {
+  text-align: center;
+  padding: 20px;
+  background-color: #0f172a; /* Dark interior container */
+  border-radius: 8px;
+  border: 1px dashed #334155;
+  margin-bottom: 20px;
+}
+
+.prediction-label {
+  font-size: 0.9rem;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 5px;
+}
+
+/* Big number display for predicted power demand */
+.prediction-value {
+  font-size: 3rem;
+  font-weight: 800;
+  color: #3b82f6; /* Accent blue color */
+}
+
+.prediction-unit {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #cbd5e1;
+}
+
+/* Grid Status Badges (Displays grid warning level dynamically) */
+.status-badge {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  margin-top: 10px;
+  text-align: center;
+}
+
+/* Normal Grid Load Style (Navy Blue) */
+.status-badge.normal {
+  background-color: #1e3a8a;
+  color: #93c5fd;
+  border: 1px solid #1d4ed8;
+}
+/* Low Grid Load Style (Deep Teal/Green) */
+.status-badge.success {
+  background-color: #064e3b;
+  color: #34d399;
+  border: 1px solid #047857;
+}
+/* Alert Level 1 Style (Deep Amber/Yellow) */
+.status-badge.warning {
+  background-color: #78350f;
+  color: #fbbf24;
+  border: 1px solid #b45309;
+}
+/* Alert Level 2/Critical Style (Deep Red) */
+.status-badge.danger {
+  background-color: #7f1d1d;
+  color: #fca5a5;
+  border: 1px solid #b91c1c;
+}
+
+/* Recommended Grid Action message block */
+.grid-recommendation {
+  background-color: #1e293b;
+  border-left: 4px solid #475569;
+  padding: 15px;
+  border-radius: 0 6px 6px 0;
+  margin-top: 20px;
+}
+.grid-recommendation h3 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #f8fafc;
+  margin-bottom: 5px;
+}
+.grid-recommendation p {
+  font-size: 0.9rem;
+  color: #94a3b8;
+}
+
+/* Custom indicator colors for the recommendation border, matching status */
+.grid-recommendation.normal { border-left-color: #3b82f6; }
+.grid-recommendation.success { border-left-color: #059669; }
+.grid-recommendation.warning { border-left-color: #d97706; }
+.grid-recommendation.danger { border-left-color: #dc2626; }
+
+/* Chart Container styling to hold Chart.js nicely */
+.chart-container {
+  position: relative;
+  width: 100%;
+  height: 300px;
+  margin-top: 15px;
+}
+
+/* Simple Loading Overlay to show during prediction queries */
+.loading-overlay {
+  display: none;
+  font-size: 0.95rem;
+  color: #94a3b8;
+  font-style: italic;
+  margin-top: 10px;
+  text-align: center;
+}

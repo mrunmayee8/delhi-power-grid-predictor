@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Delhi Power Grid Demand Predictor</title>
+  
+  <!-- Link to our clean CSS stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+  
+  <!-- Load Chart.js from a public CDN for drawing our clean demand prediction graph -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <!-- Header Section -->
+    <header>
+      <h1>Delhi Power Grid Demand Predictor</h1>
+      <p>An interactive planning tool for grid managers and government planning agencies to forecast grid loads based on weather and time parameters.</p>
+    </header>
+
+    <!-- Main Dashboard Split Grid -->
+    <main class="dashboard-grid">
+      
+      <!-- LEFT SIDE: INPUT CONTROLS CARD -->
+      <section class="card">
+        <h2>1. Simulation Inputs</h2>
+        
+        <!-- Input Form -->
+        <form id="prediction-form" onsubmit="event.preventDefault();">
+          
+          <!-- Date & Time Selector -->
+          <div class="form-group">
+            <label for="datetime">Target Date & Time</label>
+            <input type="datetime-local" id="datetime" required>
+          </div>
+          
+          <!-- Temperature Input -->
+          <div class="form-group">
+            <label for="temp">Air Temperature (°C)</label>
+            <input type="number" id="temp" step="0.1" min="-10" max="60" value="30.0" required>
+          </div>
+
+          <!-- Dew Point & Relative Humidity Row -->
+          <div class="form-row">
+            <div class="form-group">
+              <label for="dwpt">Dew Point (°C)</label>
+              <input type="number" id="dwpt" step="0.1" min="-20" max="40" value="20.0" required>
+            </div>
+            
+            <div class="form-group">
+              <label for="rhum">Humidity (%)</label>
+              <input type="number" id="rhum" step="1" min="0" max="100" value="60" required>
+            </div>
+          </div>
+
+          <!-- Pressure Input -->
+          <div class="form-group">
+            <label for="pres">Atmospheric Pressure (hPa)</label>
+            <input type="number" id="pres" step="0.1" min="900" max="1100" value="1010.0" required>
+          </div>
+
+          <!-- Wind Speed & Wind Direction Row -->
+          <div class="form-row">
+            <div class="form-group">
+              <label for="wspd">Wind Speed (km/h)</label>
+              <input type="number" id="wspd" step="0.1" min="0" max="150" value="10.0" required>
+            </div>
+            
+            <div class="form-group">
+              <label for="wdir">Wind Dir (Degrees)</label>
+              <input type="number" id="wdir" step="1" min="0" max="360" value="180" required>
+            </div>
+          </div>
+          
+          <!-- Button to trigger standard prediction -->
+          <button type="button" class="btn-predict" id="btn-submit">Calculate Demand</button>
+        </form>
+
+        <!-- Scenario Presets Selection -->
+        <div style="margin-top: 25px;">
+          <label style="font-size: 0.88rem; font-weight: 600; color: #4a5568; display: block; margin-bottom: 6px;">Load Weather Preset</label>
+          <div class="presets-container">
+            <button type="button" class="btn-preset" onclick="loadPreset('heatwave')">☀️ Summer Heat Wave</button>
+            <button type="button" class="btn-preset" onclick="loadPreset('monsoon')">🌧️ Monsoon Peak</button>
+            <button type="button" class="btn-preset" onclick="loadPreset('winter')">❄️ Winter Day</button>
+            <button type="button" class="btn-preset" onclick="loadPreset('pleasant')">🍃 Pleasant Evening</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT SIDE: FORECAST RESULTS CARD -->
+      <section>
+        
+        <!-- Predictions Showcase Panel -->
+        <div class="card" style="margin-bottom: 24px;">
+          <h2>2. Prediction Output</h2>
+          
+          <div class="prediction-box">
+            <div class="prediction-label">Estimated Grid Demand</div>
+            <div>
+              <span class="prediction-value" id="result-value">---</span>
+              <span class="prediction-unit" id="result-unit">MW</span>
+            </div>
+            <!-- Alert Badge -->
+            <span class="status-badge normal" id="status-badge">Awaiting Input</span>
+          </div>
+
+          <!-- Alert Guidelines / Action Messages -->
+          <div class="grid-recommendation normal" id="grid-recommendation">
+            <h3 id="recommendation-title">Grid Operations Advisory</h3>
+            <p id="recommendation-desc">Please adjust the weather inputs and click "Calculate Demand" to see the grid advisory action guidelines.</p>
+          </div>
+          
+          <!-- Simple loading message -->
+          <div class="loading-overlay" id="loading-text">Querying predictive machine learning model...</div>
+        </div>
+
+        <!-- 24-Hour Cycle Visualization Panel -->
+        <div class="card">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; border-bottom: 1px solid #edf2f7; padding-bottom: 10px;">
+            <h2 style="margin-bottom: 0; border-bottom: none; padding-bottom: 0;">3. Simulated 24-Hour Load Forecast</h2>
+            <button type="button" class="btn-preset" style="padding: 6px 12px; margin-top: 0;" id="btn-chart-generate">Generate 24h Cycle</button>
+          </div>
+          <p style="font-size: 0.85rem; color: #718096; margin-bottom: 15px;">
+            Generates predictions for each hour of the selected date. Temp and humidity are dynamically adjusted throughout the day using a sinusoidal heat wave cycle simulation.
+          </p>
+          
+          <!-- Chart Canvas wrapper -->
+          <div class="chart-container">
+            <canvas id="forecast-chart"></canvas>
+          </div>
+        </div>
+        
+      </section>
+
+    </main>
+    
+  </div>
+
+  <!-- Link to our JavaScript logic file -->
+  <script src="app.js"></script>
+</body>
+</html>
